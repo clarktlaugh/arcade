@@ -642,8 +642,8 @@ let mode='menu',sel=0,cur=null,paused=false,mf=0;
 function keysUI(){sStart.textContent=mode==='menu'?'play':paused?'resume':'pause';sSelect.textContent=mode==='menu'?'next game':'menu';sOption.textContent=muted?'sound off':'sound on'}
 function start(i){hush();sel=i;cur=GAMES[i];cur.init();mode='play';paused=false;tune(MUS[cur.id]);keysUI()}
 function toMenu(){hush();mode='menu';paused=false;keysUI()}
-function togglePause(){if(mode!=='play'||cur.over)return;paused=!paused;keysUI()}
-function toggleMute(){muted=!muted;keysUI()}
+function togglePause(){if(mode!=='play'||cur.over)return;paused=!paused;if(paused)hush();keysUI()}
+function toggleMute(){muted=!muted;if(muted)hush();keysUI()}
 const on=(id,f)=>document.getElementById(id).addEventListener('click',()=>{unlock();f()});
 on('kStart',()=>{if(mode==='menu')start(sel);else if(cur.over){hush();cur.init();tune(MUS[cur.id])}else togglePause()});
 on('kSelect',()=>{if(mode==='menu'){hush();sel=(sel+1)%5;snd(660,.04)}else toMenu()});
